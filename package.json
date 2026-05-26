@@ -1,0 +1,18 @@
+{
+  "name": "insta-tool",
+  "version": "1.0.0",
+  "description": "Instagram + TikTok public media downloader CLI + Telegram bot",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "download": "node src/cli.js",
+    "bot": "node src/bot.js"
+  },
+  "dependencies": {
+    "@tobyg74/tiktok-api-dl": "^1.3.7",
+    "grammy": "^1.43.0",
+    "instagram-url-direct": "^2.0.7",
+    "node-downloader-helper": "^2.1.11"
+  }
+}
