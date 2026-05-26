@@ -54,12 +54,61 @@ node src/cli.js 'https://www.instagram.com/p/xxxxx/' --force
 
 ## Bot 启动
 
+### 方式 1：直接运行
+
 ```bash
-export TELEGRAM_BOT_TOKEN='你的bot token'
-export DOWNLOAD_DIR='/home/node/.openclaw/workspace/insta-tool/downloads'
+export TELEGRAM_BOT_TOKEN='你的 bot token'
+export DOWNLOAD_DIR='/root/ig-tiktok-dowload-bot/downloads'
 export CLEANUP_HOURS='24'
-cd insta-tool
-npm run bot
+node src/bot.js
+```
+
+### 方式 2：使用 PM2（推荐）
+
+先复制环境变量模板：
+
+```bash
+cp .env.example .env
+```
+
+编辑 `.env` 填入真实 token，然后启动：
+
+```bash
+export $(grep -v '^#' .env | xargs)
+pm2 start ecosystem.config.js
+pm2 save
+```
+
+查看状态和日志：
+
+```bash
+pm2 status
+pm2 logs insta-tool-bot --lines 50
+```
+
+如果修改了 `.env`，记得重启：
+
+```bash
+export $(grep -v '^#' .env | xargs)
+pm2 restart insta-tool-bot --update-env
+```
+
+## VPS 部署建议
+
+- 推荐使用 **Node 20 LTS**
+- 如果遇到 `ReferenceError: File is not defined`，通常是 Node 版本过旧，请升级 Node 后重新安装依赖：
+
+```bash
+rm -rf node_modules package-lock.json
+npm install
+```
+
+- Telegram bot token 不要提交到 git；项目已通过 `.gitignore` 忽略 `.env`
+- 如果 token 泄露，去 **BotFather** 重置后，更新 `.env` 并执行：
+
+```bash
+export $(grep -v '^#' .env | xargs)
+pm2 restart insta-tool-bot --update-env
 ```
 
 ## Bot 使用
@@ -88,3 +137,4 @@ src/
     manifest.js
     names.js
 ```
+
