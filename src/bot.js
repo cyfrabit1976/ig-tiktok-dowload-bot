@@ -1,6 +1,7 @@
 const path = require('node:path');
 const { Bot, InputFile } = require('grammy');
 const { downloadPost, extractSupportedUrl, formatSummary, cleanupOldDownloads } = require('./index');
+const { version } = require('../package.json');
 
 const token = process.env.TELEGRAM_BOT_TOKEN;
 if (!token) {
@@ -14,6 +15,14 @@ const activeByChat = new Map();
 
 bot.command('start', ctx => ctx.reply('把 Instagram 或 TikTok 链接发给我，我帮你下载公开图片/视频。'));
 bot.command('help', ctx => ctx.reply('支持公开的 Instagram 帖子 / Reels / TV，以及 TikTok 视频 / 图片帖。\n直接发送链接即可。\n默认会自动清理 24 小时前的旧下载。\n暂不支持私密内容和 Stories。'));
+bot.command('ping', ctx => ctx.reply('pong ✅'));
+bot.command('status', ctx => ctx.reply([
+  '状态正常 ✅',
+  `版本: ${version}`,
+  '支持: Instagram / TikTok',
+  `下载目录: ${DOWNLOAD_DIR}`,
+  `清理规则: ${CLEANUP_HOURS} 小时`,
+].join('\n')));
 bot.command('cleanup', async ctx => {
   const result = await cleanupOldDownloads(DOWNLOAD_DIR, CLEANUP_HOURS);
   await ctx.reply(`清理完成 ✅\n删除目录: ${result.removedCount}\n规则: 删除 ${CLEANUP_HOURS} 小时前的旧下载`);
